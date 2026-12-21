@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PlaceholderImage from "@/components/PlaceholderImage";
-import { collections, getCollectionMeta, products, whatsappHref } from "@/lib/data";
+import ProductImage from "@/components/ProductImage";
+import { getProducts } from "@/lib/api/products";
+import type { Product } from "@/lib/api/types";
+import { collections, getCollectionMeta, whatsappHref } from "@/lib/data";
 import { getTranslation } from "@/lib/i18n/server";
 import { isValidLocale, languages, type Locale } from "@/lib/i18n/settings";
 import { absoluteUrl, pageAlternates, truncateDescription } from "@/lib/seo";
@@ -22,8 +25,6 @@ type CollectionItem = {
   specs: { label: string; value: string }[];
   ctaLabel: string;
 };
-
-type ProductItem = { title: string; badge: string };
 
 export async function generateMetadata({
   params,
@@ -59,10 +60,17 @@ export default async function CategoryDetailPage({
   if (!meta) notFound();
 
   const { t } = await getTranslation(locale, "categories");
-  const { t: tProducts } = await getTranslation(locale, "products");
   const { t: tCommon } = await getTranslation(locale, "common");
   const item = t(`items.${slug}`, { returnObjects: true }) as CollectionItem;
-  const pieces = products.filter((p) => p.categorySlug === slug);
+
+  let pieces: Product[] = [];
+  try {
+    const { products } = await getProducts(1, 100);
+    pieces = products.filter((p) => typeof p.category !== "string" && p.category.slug === slug);
+  } catch {
+    pieces = [];
+  }
+  const cover = pieces[0]?.images[0]?.url;
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -110,7 +118,13 @@ export default async function CategoryDetailPage({
         </p>
 
         <div className="mt-8">
-          <PlaceholderImage label={item.series} tone={meta.tone} className="aspect-[16/7] w-full" />
+          {cover ? (
+            <div className="relative aspect-[16/7] w-full overflow-hidden bg-canvas">
+              <ProductImage src={cover} alt={item.title} sizes="100vw" priority className="object-cover" />
+            </div>
+          ) : (
+            <PlaceholderImage label={item.series} tone={meta.tone} className="aspect-[16/7] w-full" />
+          )}
         </div>
 
         <dl className="mt-8 grid grid-cols-1 gap-6 border-t border-b border-border py-8 sm:grid-cols-3">
@@ -127,25 +141,24 @@ export default async function CategoryDetailPage({
         <section className="mx-auto max-w-[1440px] px-5 pb-16 md:px-16">
           <h2 className="font-display text-2xl md:text-3xl">{t("page.piecesInCollection")}</h2>
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {pieces.map((product) => {
-              const productItem = tProducts(`items.${product.slug}`, {
-                returnObjects: true,
-              }) as ProductItem;
-              return (
-                <Link key={product.slug} href={`/${locale}/products/${product.slug}`} className="group block border border-border bg-surface">
-                  <PlaceholderImage
-                    label={product.ref}
-                    tone={product.tone}
-                    className="aspect-[4/5] w-full transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
-                  <div className="p-5">
-                    <p className="label-caps text-brass">{productItem.badge}</p>
-                    <h3 className="mt-2 font-display text-lg leading-snug">{productItem.title}</h3>
-                    <p className="mt-2 text-sm text-graphite">{product.dimensions}</p>
-                  </div>
-                </Link>
-              );
-            })}
+            {pieces.map((product) => (
+              <Link key={product.slug} href={`/${locale}/products/${product.slug}`} className="group block border border-border bg-surface">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-canvas">
+                  {product.images[0] && (
+                    <ProductImage
+                      src={product.images[0].url}
+                      alt={product.name[locale]}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  )}
+                </div>
+                <div className="p-5">
+                  <h3 className="font-display text-lg leading-snug">{product.name[locale]}</h3>
+                  <p className="mt-2 line-clamp-2 text-sm text-graphite">{product.description[locale]}</p>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
       )}
@@ -155,7 +168,7 @@ export default async function CategoryDetailPage({
           <div>
             <p className="label-caps text-brass">{t("page.ctaEyebrow")}</p>
             <h2 className="mt-3 max-w-lg font-display text-2xl md:text-3xl">
-              {item.ctaLabel}
+              {item.ctaLabel.replace("{count}", String(pieces.length))}
             </h2>
           </div>
           <a

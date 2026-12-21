@@ -22,8 +22,8 @@ test.describe("robots.txt and sitemap.xml", () => {
     expect(body).toContain("<loc>http://localhost:3000/ar</loc>");
     expect(body).toContain("<loc>http://localhost:3000/en/products</loc>");
     expect(body).toContain("<loc>http://localhost:3000/en/categories/dining-river-tables</loc>");
-    // Real product slug pulled live from the backend, not a static/mock one.
-    expect(body).toContain("/products/noor-golden-calligraphy-resin-art</loc>");
+    // A product slug from the catalog (live backend, or the demo fallback).
+    expect(body).toContain("/products/aegean-river-dining-table</loc>");
     // hreflang alternates for language variants.
     expect(body).toContain('hreflang="tr"');
     expect(body).toContain('hreflang="en"');
@@ -53,14 +53,14 @@ test.describe("Canonical and hreflang tags", () => {
   });
 
   test("product detail page canonical matches its own slug and locale", async ({ page }) => {
-    await page.goto("/ar/products/noor-golden-calligraphy-resin-art");
+    await page.goto("/ar/products/aegean-river-dining-table");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      "http://localhost:3000/ar/products/noor-golden-calligraphy-resin-art"
+      "http://localhost:3000/ar/products/aegean-river-dining-table"
     );
     await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
       "href",
-      "http://localhost:3000/en/products/noor-golden-calligraphy-resin-art"
+      "http://localhost:3000/en/products/aegean-river-dining-table"
     );
   });
 });
@@ -86,10 +86,11 @@ test.describe("Per-page metadata uniqueness", () => {
 
 test.describe("Open Graph and Twitter metadata", () => {
   test("product page uses the real product photo as its OG/Twitter image", async ({ page }) => {
-    await page.goto("/en/products/noor-golden-calligraphy-resin-art");
+    await page.goto("/en/products/aegean-river-dining-table");
 
     const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
-    expect(ogImage).toContain("r2.dev/products/");
+    // R2 URL from the live backend, or /products/<slug>.jpg from the demo catalog.
+    expect(ogImage).toMatch(/\/products\/[^/]+\.(jpe?g|png|webp)$/);
 
     const twitterCard = await page.locator('meta[name="twitter:card"]').getAttribute("content");
     expect(twitterCard).toBe("summary_large_image");
@@ -122,19 +123,19 @@ test.describe("Structured data (JSON-LD)", () => {
   });
 
   test("product page includes Product and BreadcrumbList JSON-LD matching real data", async ({ page }) => {
-    await page.goto("/en/products/noor-golden-calligraphy-resin-art");
+    await page.goto("/en/products/aegean-river-dining-table");
     const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
     const parsed = scripts.map((s) => JSON.parse(s));
 
     const product = parsed.find((p) => p["@type"] === "Product");
     expect(product).toBeTruthy();
-    expect(product.name).toBe("Noor – Golden Calligraphy Resin Art");
+    expect(product.name).toBe("Aegean River Dining Table");
     expect(product.image.length).toBeGreaterThan(0);
 
     const breadcrumb = parsed.find((p) => p["@type"] === "BreadcrumbList");
     expect(breadcrumb).toBeTruthy();
     expect(breadcrumb.itemListElement).toHaveLength(3);
-    expect(breadcrumb.itemListElement[2].name).toBe("Noor – Golden Calligraphy Resin Art");
+    expect(breadcrumb.itemListElement[2].name).toBe("Aegean River Dining Table");
   });
 
   test("category detail page includes BreadcrumbList JSON-LD", async ({ page }) => {

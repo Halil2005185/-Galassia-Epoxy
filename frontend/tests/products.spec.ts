@@ -20,9 +20,9 @@ test.describe("Products listing page", () => {
     expect(totalCount).toBeGreaterThan(0);
 
     const search = page.getByPlaceholder("Search by material, pigment, or style…");
-    await search.fill("Noor");
+    await search.fill("Aegean River");
     await expect(cards).toHaveCount(1);
-    await expect(page.getByRole("heading", { name: "Noor" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Aegean River Dining Table" })).toBeVisible();
 
     // A query that matches nothing shows the "no results" message.
     await search.fill("zzzz-no-such-product-zzzz");
@@ -87,7 +87,7 @@ test.describe("Products listing page", () => {
 });
 
 test.describe("Product detail page", () => {
-  const slug = "noor-golden-calligraphy-resin-art";
+  const slug = "aegean-river-dining-table";
 
   test("shows product details, breadcrumb, and image", async ({ page }) => {
     await page.goto(`/en/products/${slug}`);
@@ -96,8 +96,8 @@ test.describe("Product detail page", () => {
     await expect(breadcrumb.getByRole("link", { name: "Home", exact: true })).toBeVisible();
     await expect(breadcrumb.getByRole("link", { name: "Products", exact: true })).toBeVisible();
 
-    await expect(page.getByRole("heading", { name: "Noor – Golden Calligraphy Resin Art" })).toBeVisible();
-    await expect(page.locator('img[alt="Noor – Golden Calligraphy Resin Art"]').first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Aegean River Dining Table" })).toBeVisible();
+    await expect(page.locator('img[alt="Aegean River Dining Table"]').first()).toBeVisible();
   });
 
   test("WhatsApp order and custom-request buttons link to the product page", async ({ page }) => {

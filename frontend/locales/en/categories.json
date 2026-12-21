@@ -4,7 +4,7 @@
     "title": "The Collections",
     "description": "Four curated expressions of fluid resin alchemy and natural timber, conceived for architectural spaces and private collectors.",
     "archiveIndexLabel": "Archive Index",
-    "archiveIndexValue": "24 Crafted Works",
+    "archiveIndexValue": "{count} Crafted Works",
     "methodLabel": "Method",
     "methodValue": "Hand-Poured",
     "values": [
@@ -35,7 +35,7 @@
         { "label": "Surface Finish", "value": "Scratch-resistant diamond crystal coat" },
         { "label": "Custom Scale", "value": "Tailored spans up to 4.0 meters" }
       ],
-      "ctaLabel": "Explore River Tables (6 Pieces)"
+      "ctaLabel": "Explore River Tables ({count} Pieces)"
     },
     "serving-trays-boards": {
       "eyebrow": "Culinary Sculptures",
@@ -48,7 +48,7 @@
         { "label": "Hardware Accent", "value": "Ergonomic solid cast brass pulls" },
         { "label": "Personalization", "value": "Atelier laser monogram & date mark" }
       ],
-      "ctaLabel": "Explore Serving Trays (8 Pieces)"
+      "ctaLabel": "Explore Serving Trays ({count} Pieces)"
     },
     "wall-art-geodes": {
       "eyebrow": "Fine Art Monoliths",
@@ -61,7 +61,7 @@
         { "label": "Material & Minerals", "value": "Smoky quartz, mica flakes, 24k gold leaf" },
         { "label": "Curatorial Scale", "value": "Single panels or modular triptychs" }
       ],
-      "ctaLabel": "Explore Wall Panels (5 Pieces)"
+      "ctaLabel": "Explore Wall Panels ({count} Pieces)"
     },
     "home-bar-accents": {
       "eyebrow": "Tactile Lifestyle",
@@ -74,7 +74,7 @@
         { "label": "Base Protection", "value": "Pure Spanish merino wool felt backing" },
         { "label": "Packaging", "value": "Custom embossed presentation box" }
       ],
-      "ctaLabel": "Explore Decor Accents (5 Pieces)"
+      "ctaLabel": "Explore Decor Accents ({count} Pieces)"
     }
   }
 }

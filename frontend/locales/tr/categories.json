@@ -4,7 +4,7 @@
     "title": "Koleksiyonlar",
     "description": "Mimari mekanlar ve özel koleksiyonerler için tasarlanmış, akışkan reçine simyası ve doğal keresteden oluşan dört seçkin koleksiyon.",
     "archiveIndexLabel": "Arşiv Dizini",
-    "archiveIndexValue": "24 El Yapımı Eser",
+    "archiveIndexValue": "{count} El Yapımı Eser",
     "methodLabel": "Yöntem",
     "methodValue": "Elde Dökülmüş",
     "values": [
@@ -35,7 +35,7 @@
         { "label": "Yüzey Bitişi", "value": "Çizilmeye dayanıklı elmas kristal kaplama" },
         { "label": "Özel Ölçü", "value": "4,0 metreye kadar özel uzunluklar" }
       ],
-      "ctaLabel": "Nehir Masalarını Keşfedin (6 Parça)"
+      "ctaLabel": "Nehir Masalarını Keşfedin ({count} Parça)"
     },
     "serving-trays-boards": {
       "eyebrow": "Mutfak Heykelleri",
@@ -48,7 +48,7 @@
         { "label": "Donanım Detayı", "value": "Ergonomik masif döküm pirinç saplar" },
         { "label": "Kişiselleştirme", "value": "Atölye lazer monogramı & tarih işareti" }
       ],
-      "ctaLabel": "Servis Tepsilerini Keşfedin (8 Parça)"
+      "ctaLabel": "Servis Tepsilerini Keşfedin ({count} Parça)"
     },
     "wall-art-geodes": {
       "eyebrow": "Güzel Sanat Anıtları",
@@ -61,7 +61,7 @@
         { "label": "Malzeme & Mineraller", "value": "Dumanlı kuvars, mika pulları, 24k altın varak" },
         { "label": "Küratöryel Ölçek", "value": "Tekli paneller veya modüler triptikler" }
       ],
-      "ctaLabel": "Duvar Panellerini Keşfedin (5 Parça)"
+      "ctaLabel": "Duvar Panellerini Keşfedin ({count} Parça)"
     },
     "home-bar-accents": {
       "eyebrow": "Dokunsal Yaşam Tarzı",
@@ -74,7 +74,7 @@
         { "label": "Taban Koruması", "value": "Saf İspanyol merinos yünü keçe astar" },
         { "label": "Ambalaj", "value": "Özel kabartmalı sunum kutusu" }
       ],
-      "ctaLabel": "Dekor Aksesuarlarını Keşfedin (5 Parça)"
+      "ctaLabel": "Dekor Aksesuarlarını Keşfedin ({count} Parça)"
     }
   }
 }

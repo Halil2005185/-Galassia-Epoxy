@@ -33,7 +33,7 @@ test.describe("Responsive behavior", () => {
 
     const search = page.getByPlaceholder("Search by material, pigment, or style…");
     await expect(search).toBeVisible();
-    await search.fill("Noor");
+    await search.fill("Aegean River");
     await expect(page.getByRole("link", { name: "View Piece" })).toHaveCount(1);
   });
 

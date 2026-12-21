@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PlaceholderImage from "@/components/PlaceholderImage";
+import ProductImage from "@/components/ProductImage";
+import { getProducts } from "@/lib/api/products";
+import type { Product } from "@/lib/api/types";
 import { collections, whatsappHref } from "@/lib/data";
 import { getTranslation } from "@/lib/i18n/server";
 import { isValidLocale, languages, type Locale } from "@/lib/i18n/settings";
@@ -53,6 +56,19 @@ export default async function CategoriesPage({
   const { t: tActions } = await getTranslation(locale, "common");
   const values = t("page.values", { returnObjects: true }) as Value[];
 
+  // Each collection's cover is the newest product photo in it; collections
+  // without products (or when the catalog can't load) keep the gradient.
+  let products: Product[] = [];
+  try {
+    products = (await getProducts(1, 100)).products;
+  } catch {
+    products = [];
+  }
+  const inCollection = (slug: string) =>
+    products.filter((p) => typeof p.category !== "string" && p.category.slug === slug);
+  const coverFor = (slug: string) =>
+    products.find((p) => typeof p.category !== "string" && p.category.slug === slug)?.images[0]?.url;
+
   return (
     <>
       <section className="mx-auto max-w-[1440px] px-5 pb-10 pt-12 md:px-16 md:pt-16">
@@ -66,7 +82,7 @@ export default async function CategoriesPage({
         <div className="mt-8 grid grid-cols-2 gap-6 border-t border-border pt-6 sm:grid-cols-2">
           <div>
             <p className="label-caps text-graphite">{t("page.archiveIndexLabel")}</p>
-            <p className="mt-1 font-display text-lg">{t("page.archiveIndexValue")}</p>
+            <p className="mt-1 font-display text-lg">{t("page.archiveIndexValue").replace("{count}", String(products.length))}</p>
           </div>
           <div>
             <p className="label-caps text-graphite">{t("page.methodLabel")}</p>
@@ -87,11 +103,23 @@ export default async function CategoriesPage({
               className="grid grid-cols-1 gap-8 border border-border bg-surface p-6 lg:grid-cols-12 lg:items-center lg:p-10"
             >
               <div className={`lg:col-span-7 ${reversed ? "lg:order-2" : ""}`}>
-                <PlaceholderImage
-                  label={item.series}
-                  tone={collection.tone}
-                  className="aspect-[16/11] w-full"
-                />
+                {coverFor(collection.slug) ? (
+                  <div className="relative aspect-[16/11] w-full overflow-hidden bg-canvas">
+                    <ProductImage
+                      src={coverFor(collection.slug)!}
+                      alt={item.title}
+                      sizes="(min-width: 1024px) 55vw, 100vw"
+                      priority={index === 0}
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  <PlaceholderImage
+                    label={item.series}
+                    tone={collection.tone}
+                    className="aspect-[16/11] w-full"
+                  />
+                )}
               </div>
               <div className={`lg:col-span-5 ${reversed ? "lg:order-1" : ""}`}>
                 <div className="flex items-center justify-between">
@@ -117,7 +145,7 @@ export default async function CategoriesPage({
                     href={`/${locale}/categories/${collection.slug}`}
                     className="label-caps bg-ink px-6 py-3 text-surface"
                   >
-                    {item.ctaLabel}
+                    {item.ctaLabel.replace("{count}", String(inCollection(collection.slug).length))}
                   </Link>
                   <a
                     href={whatsappHref(t("page.commissionSpecsMessage", { title: item.title }))}

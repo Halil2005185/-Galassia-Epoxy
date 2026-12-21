@@ -29,16 +29,22 @@ The site works like a private commission gallery, not an online store. There is 
 |---|---|
 | ![Home page in English](docs/screenshots/home-en.png) | ![Home page in Arabic with right-to-left layout](docs/screenshots/home-ar.png) |
 
-| Collections | About the studio |
+| Product catalog with collection filters | Product page |
 |---|---|
-| ![Collections page](docs/screenshots/categories-en.png) | ![About page](docs/screenshots/about-en.png) |
+| ![Product catalog with search and collection tabs](docs/screenshots/products-en.png) | ![Product page with WhatsApp inquiry buttons](docs/screenshots/product-detail-en.png) |
 
-| Contact | Admin dashboard login |
+| Product page (Arabic, RTL) | Collections |
 |---|---|
-| ![Contact page](docs/screenshots/contact-en.png) | ![Admin dashboard login screen](docs/screenshots/admin-login.png) |
+| ![Product page in Arabic](docs/screenshots/product-detail-ar.png) | ![Collections page](docs/screenshots/categories-en.png) |
+
+| Pieces in a collection | Admin dashboard login |
+|---|---|
+| ![Products inside the Wall Art & Geodes collection](docs/screenshots/category-detail-en.png) | ![Admin dashboard login screen](docs/screenshots/admin-login.png) |
 
 <p align="center">
-  <img src="docs/screenshots/home-mobile.png" alt="Home page on a mobile screen, in Turkish" width="300" />
+  <img src="docs/screenshots/home-mobile.png" alt="Home page on a mobile screen, in Turkish" width="280" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/products-mobile.png" alt="Product catalog on a mobile screen, in Turkish" width="280" />
   <br/>
   <em>Responsive mobile layout (Turkish, the default language)</em>
 </p>
@@ -51,6 +57,7 @@ The site works like a private commission gallery, not an online store. There is 
 - **Three languages, one codebase**: Turkish (default), English and Arabic, with locale-prefixed routes (`/tr`, `/en`, `/ar`). Arabic uses a full **RTL layout** and dedicated Arabic fonts (Amiri, Cairo).
 - **Automatic language detection**: from a saved cookie or the browser's `Accept-Language` header, handled in Next.js middleware.
 - **Live catalog**: products and categories are loaded from the API and rendered on the server.
+- **Demo mode**: a built-in catalog of 47 products in all three languages (`frontend/lib/demo/catalog.ts`). The site uses it automatically when the API can't be reached, or always when `DEMO_MODE=true`. This means the site can be deployed and browsed without a database.
 - **Client-side search and filtering** by collection on the products page.
 - **WhatsApp-first contact flow**: each product has a pre-filled WhatsApp message that includes a link to that product.
 - **SEO**:
@@ -210,6 +217,8 @@ cp .env.example .env     # API_BASE_URL=http://localhost:5000/api
 npm run dev              # http://localhost:3000 (redirects to /tr)
 ```
 
+> **No backend? No problem.** If the API is not running, the website falls back to the built-in demo catalog. Set `DEMO_MODE=true` in `frontend/.env` to always use it, for example when deploying the frontend on its own to Vercel.
+
 ### 3. Admin dashboard
 
 ```bash
@@ -243,6 +252,12 @@ The tests cover navigation, every page, language switching (including RTL), resp
 | `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` | Token signing secrets |
 | `ACCESS_TOKEN_EXPIRES_IN_MINUTES`, `REFRESH_TOKEN_EXPIRES_IN_DAYS` | Token lifetimes |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Used only by the admin seed and update scripts |
+
+---
+
+## Image credits
+
+The product photos in the demo catalog are free stock images from [Pexels](https://www.pexels.com), used under the [Pexels License](https://www.pexels.com/license/). They are placeholders, not the workshop's own pieces.
 
 ---
 
